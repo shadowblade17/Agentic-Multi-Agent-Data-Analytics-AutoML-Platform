@@ -1,0 +1,14 @@
+
+streamlit
+pandas
+numpy
+matplotlib
+seaborn
+plotly
+scikit-learn
+langchain
+langchain-groq
+langgraph
+python-dotenv
+openpyxl
+reportlab
