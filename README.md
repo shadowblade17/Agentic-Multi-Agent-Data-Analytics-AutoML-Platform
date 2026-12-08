@@ -118,7 +118,7 @@ Agentic-Data-Analytics/
 ### 1. Clone the Repository
 
 ```bash
-git clone https://github.com/shadowblade17/Agentic-Data-Analytics](https://github.com/shadowblade17/Agentic-Multi-Agent-Data-Analytics-AutoML-Platform.git
+git clone https://github.com/shadowblade17/Agentic-Multi-Agent-Data-Analytics-AutoML-Platform.git
 ```
 
 ### 2. Navigate to the Project Directory
