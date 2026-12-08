@@ -118,7 +118,7 @@ Agentic-Data-Analytics/
 ### 1. Clone the Repository
 
 ```bash
-git clone https://github.com/shadowblade17/Agentic-Data-Analytics.git
+git clone https://github.com/shadowblade17/Agentic-Data-Analytics](https://github.com/shadowblade17/Agentic-Multi-Agent-Data-Analytics-AutoML-Platform.git
 ```
 
 ### 2. Navigate to the Project Directory
@@ -195,16 +195,6 @@ The platform is designed to execute the following analytical workflow:
 - Coordinate specialized AI agents for different analytical responsibilities.
 - Generate meaningful insights and actionable analytical reports.
 - Simplify the machine learning model development process.
-
-## 📸 Application Screenshots
-
-Screenshots of the application dashboard, data analysis results, and multi-agent workflow will be added here as development progresses.
-
-<!-- Add screenshots when available:
-![Dashboard](screenshots/dashboard.png)
-![EDA Results](screenshots/eda.png)
-![ML Results](screenshots/ml_results.png)
--->
 
 ## 📌 Project Status
 
