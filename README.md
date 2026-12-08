@@ -1,195 +1,253 @@
-# 🤖 Agentic AI Data Analyst
+# 🤖 Agentic Multi-Agent Data Analytics & AutoML Platform
 
-An AI-powered, multi-agent data analytics system built using **Python, LangGraph, Groq, and Streamlit**. It automates the complete data analysis lifecycle, from data loading and cleaning to exploratory data analysis, SQL querying, machine learning, and automated report generation.
+An AI-powered multi-agent data analytics platform designed to automate the complete data analysis and machine learning workflow. The platform uses specialized AI agents to perform data cleaning, exploratory data analysis (EDA), SQL querying, machine learning, automated model selection, and report generation.
 
-The system uses specialized AI agents coordinated by a Manager Agent to understand user requests and execute the appropriate analytical tasks.
+It aims to simplify data analytics by enabling users to interact with datasets using natural language and intelligent AI agents.
 
-## 🚀 Key Features
+## 🚀 Project Overview
 
-- **AI Manager Agent:** Understands natural-language instructions and coordinates specialized agents.
-- **Automated Data Cleaning:** Detects and handles missing values, duplicate records, and inconsistent data.
-- **Exploratory Data Analysis (EDA):** Generates descriptive statistics, correlation analysis, and meaningful insights.
-- **AI-Powered SQL Agent:** Converts natural-language questions into SQL queries and executes them against the dataset.
-- **Machine Learning:** Supports classification, regression, model evaluation, and predictions.
-- **Interactive Visualizations:** Generates charts and graphs to explore data patterns and trends.
-- **Automated PDF Reports:** Creates downloadable reports containing analysis results and AI-generated insights.
-- **Interactive Dashboard:** Provides a user-friendly interface using Streamlit.
+Traditional data analysis involves multiple manual steps, including data preprocessing, exploratory analysis, visualization, model training, evaluation, and reporting.
 
-## 🏗️ Project Architecture
+This project introduces an **Agentic AI architecture** in which multiple specialized agents collaborate to automate these analytical tasks.
+
+Each agent is responsible for a specific operation and works with other agents through a centralized workflow to deliver meaningful insights and analytical results.
+
+## ✨ Key Features
+
+- **Data Cleaning Agent:** Handles missing values, duplicate records, incorrect data types, and data inconsistencies.
+- **EDA Agent:** Generates statistical summaries, identifies numerical and categorical columns, analyzes correlations, and explores data distributions.
+- **Chat Agent:** Enables users to interact with datasets using natural language.
+- **SQL Agent:** Converts natural language questions into SQL queries and retrieves meaningful insights.
+- **Machine Learning Agent:** Performs model training, evaluation, and predictions using machine learning algorithms.
+- **AutoML Agent:** Automates model selection and hyperparameter optimization to identify suitable machine learning models.
+- **Report Generation Agent:** Generates analytical reports containing important findings, insights, and model evaluation results.
+- **Multi-Agent Workflow:** Coordinates specialized agents to execute the complete data analytics pipeline.
+
+## 🏗️ System Architecture
+
+The platform follows a modular multi-agent architecture in which specialized agents collaborate through a centralized workflow.
 
 ```text
-Agentic_AI_Data_Analyst/
+                       USER
+                         |
+                         v
+                DATA UPLOAD / INPUT
+                         |
+                         v
+                  CENTRAL WORKFLOW
+                         |
+             +-----------+-----------+
+             |           |           |
+             v           v           v
+        CLEANING       EDA AGENT   CHAT AGENT
+         AGENT             |
+             |             v
+             |        DATA INSIGHTS
+             |             |
+             +-------------+
+                         |
+                +--------+--------+
+                |                 |
+                v                 v
+             SQL AGENT         ML AGENT
+                                  |
+                                  v
+                              AUTOML AGENT
+                                  |
+                                  v
+                             REPORT AGENT
+                                  |
+                                  v
+                           FINAL ANALYTICS
+```
+
+## 📂 Project Structure
+
+```text
+Agentic-Data-Analytics/
+│
+├── agents/
+│   ├── __init__.py
+│   ├── cleaning_agent.py
+│   ├── eda_agent.py
+│   ├── chat_agent.py
+│   ├── sql_agent.py
+│   ├── ml_agent.py
+│   ├── automl_agent.py
+│   ├── report_agent.py
+│   └── workflow.py
+│
+├── core/
+│   ├── __init__.py
+│   ├── llm.py
+│   └── data_ops.py
+│
+├── workflows/
+│   └── __init__.py
+│
+├── data/
+│   └── Sample datasets
+│
+├── outputs/
+│   └── Generated reports and results
 │
 ├── app.py
 ├── requirements.txt
 ├── .env
-├── .env.example
 ├── .gitignore
-├── README.md
-│
-├── agents/
-│   ├── __init__.py
-│   ├── manager_agent.py
-│   ├── cleaning_agent.py
-│   ├── eda_agent.py
-│   ├── sql_agent.py
-│   ├── ml_agent.py
-│   └── report_agent.py
-│
-├── tools/
-│   ├── __init__.py
-│   ├── data_loader.py
-│   ├── data_cleaner.py
-│   ├── visualization.py
-│   └── database.py
-│
-├── workflows/
-│   ├── __init__.py
-│   └── analyst_workflow.py
-│
-├── reports/
-│
-└── datasets/
+└── README.md
 ```
-
-## 🧠 Multi-Agent Workflow
-
-The system follows a multi-agent architecture in which each agent has a specialized responsibility.
-
-1. **User Input:** Uploads a dataset and submits an analytical request.
-2. **Manager Agent:** Understands the request and selects the appropriate agent or workflow.
-3. **Cleaning Agent:** Handles data-quality issues.
-4. **EDA Agent:** Performs exploratory analysis and generates insights.
-5. **SQL Agent:** Generates and executes SQL queries.
-6. **ML Agent:** Trains machine learning models and generates predictions.
-7. **Report Agent:** Collects results and generates a PDF report.
-8. **Final Output:** Displays results, visualizations, predictions, and downloadable reports.
 
 ## 🛠️ Technology Stack
 
 | Category | Technologies |
 |---|---|
 | Programming Language | Python |
-| Frontend | Streamlit |
-| AI/LLM | Groq API |
-| Agent Framework | LangGraph |
-| Data Manipulation | Pandas, NumPy |
-| Data Visualization | Plotly, Matplotlib |
+| AI Architecture | Multi-Agent AI |
+| LLM Integration | Groq API, Large Language Models |
+| Data Processing | Pandas, NumPy |
+| Data Visualization | Matplotlib, Seaborn, Plotly |
 | Machine Learning | Scikit-learn |
-| Database | SQLite |
-| Report Generation | ReportLab |
-| Environment Management | Python Virtual Environment |
-| Version Control | Git and GitHub |
+| Workflow Orchestration | LangGraph |
+| Frontend | Streamlit |
+| Database | SQLite, MySQL |
+| Version Control | Git, GitHub |
 
 ## ⚙️ Installation and Setup
 
-### 1. Clone the repository
+### 1. Clone the Repository
 
 ```bash
-git clone https://github.com/shadowblade17/Agentic-AI-Data-Analyst.git
+git clone https://github.com/shadowblade17/Agentic-Data-Analytics.git
 ```
 
-### 2. Navigate to the project directory
+### 2. Navigate to the Project Directory
 
 ```bash
-cd Agentic_AI_Data_Analyst
+cd Agentic-Data-Analytics
 ```
 
-### 3. Create a virtual environment
+### 3. Create a Virtual Environment
 
 ```bash
 python -m venv .venv
 ```
 
-### 4. Activate the virtual environment
+### 4. Activate the Virtual Environment
 
-**Windows PowerShell:**
-
-```powershell
-.\.venv\Scripts\Activate.ps1
-```
-
-**Windows CMD:**
-
-```cmd
-.venv\Scripts\activate.bat
-```
-
-### 5. Install dependencies
+**Windows:**
 
 ```bash
-python -m pip install --upgrade pip
+.venv\Scripts\activate
+```
+
+**Linux / macOS:**
+
+```bash
+source .venv/bin/activate
+```
+
+### 5. Install Dependencies
+
+```bash
 pip install -r requirements.txt
 ```
 
-### 6. Configure environment variables
+### 6. Configure Environment Variables
 
-Create a `.env` file in the project root:
+Create a `.env` file in the root directory and add your API key.
 
 ```env
 GROQ_API_KEY=your_groq_api_key
-GROQ_MODEL=your_supported_groq_model
 ```
 
-Get your API key from [Groq Console](https://console.groq.com/).
+Replace `your_groq_api_key` with your actual API key.
 
-Never upload your actual `.env` file or API key to GitHub.
+**Important:** Never upload your `.env` file or expose API keys on GitHub.
 
-### 7. Run the application
+### 7. Run the Application
+
+If your Streamlit entry point is `app.py`, execute:
 
 ```bash
 streamlit run app.py
 ```
 
-The application will open in your browser.
+## 🔄 Multi-Agent Workflow
 
-## 📊 How to Use
+The platform is designed to execute the following analytical workflow:
 
-1. Launch the Streamlit application.
-2. Upload a CSV or Excel dataset.
-3. Explore the dataset overview and statistical information.
-4. Run automated data cleaning.
-5. Generate exploratory data analysis and visualizations.
-6. Ask questions about your dataset using natural language.
-7. Generate SQL queries to retrieve specific information.
-8. Train machine learning models and evaluate their performance.
-9. Download the final PDF analytics report.
+1. **Dataset Upload:** Users upload CSV or Excel datasets.
+2. **Data Cleaning:** The Cleaning Agent processes the dataset and handles data quality issues.
+3. **Exploratory Data Analysis:** The EDA Agent generates descriptive statistics, identifies patterns, and analyzes relationships between variables.
+4. **Natural Language Interaction:** The Chat Agent answers questions about the uploaded dataset.
+5. **SQL Analysis:** The SQL Agent generates and executes relevant SQL queries.
+6. **Machine Learning:** The ML Agent trains and evaluates machine learning models.
+7. **Automated Machine Learning:** The AutoML Agent compares algorithms and identifies suitable models.
+8. **Report Generation:** The Report Agent combines analytical results into a comprehensive report.
 
-## 📁 Supported Dataset Formats
+## 🎯 Project Objectives
 
-- CSV (`.csv`)
-- Excel (`.xlsx`, `.xls`)
+- Automate repetitive data analytics tasks.
+- Reduce manual effort in data preprocessing and analysis.
+- Enable natural language interaction with structured datasets.
+- Integrate machine learning into an automated analytics pipeline.
+- Coordinate specialized AI agents for different analytical responsibilities.
+- Generate meaningful insights and actionable analytical reports.
+- Simplify the machine learning model development process.
 
-## 🔐 Security
+## 📸 Application Screenshots
 
-- Store API credentials in environment variables.
-- Exclude `.env` and virtual environments from Git.
-- Validate uploaded datasets before processing.
-- Restrict SQL execution to safe, read-only queries.
-- Avoid exposing sensitive dataset information in logs or reports.
+Screenshots of the application dashboard, data analysis results, and multi-agent workflow will be added here as development progresses.
+
+<!-- Add screenshots when available:
+![Dashboard](screenshots/dashboard.png)
+![EDA Results](screenshots/eda.png)
+![ML Results](screenshots/ml_results.png)
+-->
+
+## 📌 Project Status
+
+**Status: Under Development**
+
+The platform is being developed incrementally. Individual AI agents are organized as modular components, with additional capabilities and integrations planned as development progresses.
 
 ## 🔮 Future Enhancements
 
-- Add autonomous multi-agent collaboration.
-- Integrate Retrieval-Augmented Generation (RAG).
-- Add support for PostgreSQL and MySQL.
-- Implement advanced forecasting and time-series analysis.
-- Add AI-powered automated feature engineering.
-- Support larger datasets and optimized processing.
-- Add interactive chat with persistent conversation history.
-- Deploy the application on Streamlit Community Cloud or another cloud platform.
+- Advanced LangGraph-based agent orchestration.
+- Integration with multiple LLM providers.
+- Interactive dashboards with advanced visualizations.
+- Support for multiple datasets and database connections.
+- Advanced predictive analytics and deep learning.
+- RAG-based data documentation and knowledge retrieval.
+- Automated PDF, CSV, and Excel report generation.
+- Model explainability using SHAP and LIME.
+- Cloud deployment and scalable execution.
+- Real-time analytical insights and predictions.
 
 ## 👨‍💻 Author
 
 **Shivam Chauhan**
 
-- GitHub: [@shadowblade17](https://github.com/shadowblade17)
+- GitHub: [shadowblade17](https://github.com/shadowblade17)
 - LinkedIn: [Shivam Chauhan](https://linkedin.com/in/shivam-chauhan-923285323/)
+
+## 🤝 Contributing
+
+Contributions, suggestions, and feedback are welcome.
+
+If you would like to contribute:
+
+1. Fork this repository.
+2. Create a new feature branch.
+3. Commit your changes.
+4. Push the branch to GitHub.
+5. Open a Pull Request.
 
 ## ⭐ Support
 
-If you find this project useful, consider giving it a ⭐ on GitHub!
+If you find this project interesting or useful, consider giving the repository a star ⭐ on GitHub.
 
 ---
 
-**Built with Python, Groq, LangGraph, and Streamlit.**
+**Built with Python, Artificial Intelligence, Machine Learning, and Multi-Agent Intelligence.**
